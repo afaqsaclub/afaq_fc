@@ -5,585 +5,387 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>بطولة آفاق | Ultimate Team 26</title>
     
-    <!-- خطوط احترافية: Changa للعناوين (رياضي/قيمنق) و Tajawal للنصوص (مقروئية عالية) -->
-    <link href="https://fonts.googleapis.com/css2?family=Changa:wght@400;600;800&family=Tajawal:wght@400;500;700&display=swap" rel="stylesheet">
-    
-    <!-- مكتبة الأيقونات -->
+    <!-- الخطوط -->
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;800;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet">
+    <!-- الأيقونات -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
 
     <style>
-        /* المتغيرات الجمالية */
+        /* المتغيرات والألوان */
         :root {
-            --bg-darkest: #030407; 
-            --bg-dark: #0b0f19; 
-            --neon-green: #00ff88; 
-            --afaq-green: #007646; 
-            --gold-light: #fce28b;
-            --gold-main: #d4af37;
-            --gold-dark: #997a15;
-            --text-main: #ffffff;
-            --text-muted: #8b9bb4;
-            --glass-bg: rgba(11, 15, 25, 0.7);
-            --glass-border: rgba(255, 255, 255, 0.05);
+            --bg-main: #06080c;
+            --bg-card: #12151f;
+            --neon-green: #00ff88;
+            --neon-green-glow: rgba(0, 255, 136, 0.4);
+            --gold-ut: #f5c518;
+            --gold-glow: rgba(245, 197, 24, 0.4);
+            --text-light: #ffffff;
+            --text-muted: #94a3b8;
+            --glass-border: rgba(255, 255, 255, 0.08);
+            --glass-bg: rgba(18, 21, 31, 0.7);
         }
 
-        /* إعدادات عامة */
-        * {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        body {
-            background-color: var(--bg-darkest);
-            color: var(--text-main);
-            font-family: 'Tajawal', sans-serif;
-            line-height: 1.7;
-            overflow-x: hidden;
-        }
-
-        h1, h2, h3, h4, .btn, .timeline-date {
-            font-family: 'Changa', sans-serif;
-        }
-
-        /* شريط التمرير المخصص */
-        ::-webkit-scrollbar { width: 8px; }
-        ::-webkit-scrollbar-track { background: var(--bg-darkest); }
-        ::-webkit-scrollbar-thumb { background: var(--afaq-green); border-radius: 10px; }
-        ::-webkit-scrollbar-thumb:hover { background: var(--neon-green); }
-
-        /* تحديد النص */
-        ::selection { background: var(--gold-main); color: #000; }
-
-        /* الهيدر الزجاجي الاحترافي */
-        header {
-            background: rgba(3, 4, 7, 0.85);
-            backdrop-filter: blur(20px);
-            -webkit-backdrop-filter: blur(20px);
-            border-bottom: 1px solid var(--glass-border);
-            padding: 15px 5%;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            position: fixed;
-            width: 100%;
-            top: 0;
-            z-index: 1000;
-            box-shadow: 0 4px 30px rgba(0, 0, 0, 0.5);
-        }
-
-        .logos { display: flex; gap: 15px; align-items: center; }
+        * { margin: 0; padding: 0; box-sizing: border-box; font-family: 'Cairo', sans-serif; }
         
-        .logo-img {
-            height: 50px;
-            filter: drop-shadow(0 0 5px rgba(255,255,255,0.1));
-            transition: all 0.4s ease;
+        body { 
+            background-color: var(--bg-main); color: var(--text-light); 
+            overflow-x: hidden; line-height: 1.6;
         }
+
+        .cyber-font { font-family: 'Rajdhani', sans-serif; letter-spacing: 1px; }
+
+        /* ==================== شاشة التحميل ==================== */
+        #preloader { position: fixed; top: 0; left: 0; width: 100vw; height: 100vh; background: var(--bg-main); z-index: 9999; display: flex; flex-direction: column; justify-content: center; align-items: center; transition: opacity 0.8s ease-out, visibility 0.8s; }
+        .kick-scene { position: relative; width: 200px; height: 100px; display: flex; align-items: flex-end; }
+        .player-icon { font-size: 4rem; color: var(--text-light); z-index: 2; animation: kickAction 1.5s infinite alternate ease-in-out; }
+        .ball-icon { font-size: 2rem; color: var(--neon-green); position: absolute; bottom: 5px; left: 80px; filter: drop-shadow(0 0 15px var(--neon-green)); animation: ballFly 1.5s infinite alternate cubic-bezier(0.25, 1, 0.5, 1); }
+        .loading-text { margin-top: 30px; font-size: 1.5rem; font-weight: 800; color: var(--neon-green); letter-spacing: 2px; animation: pulse 1s infinite alternate; }
         
-        .logo-img:hover {
-            filter: drop-shadow(0 0 15px var(--neon-green));
-            transform: translateY(-2px);
-        }
+        @keyframes kickAction { 0% { transform: translateX(0) rotate(0deg); } 100% { transform: translateX(-15px) rotate(-15deg); } }
+        @keyframes ballFly { 0% { transform: translateX(0) rotate(0deg) scale(1); } 100% { transform: translateX(-150px) translateY(-50px) rotate(-360deg) scale(0.8); opacity: 0; } }
+        @keyframes pulse { 0% { opacity: 0.5; text-shadow: 0 0 5px var(--neon-green); } 100% { opacity: 1; text-shadow: 0 0 20px var(--neon-green); } }
 
-        header h1 {
-            font-size: 1.4rem;
-            font-weight: 800;
-            color: var(--text-main);
-            letter-spacing: 1px;
-            text-transform: uppercase;
-        }
+        /* ==================== الخلفية والتأثيرات ==================== */
+        .ambient-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -2; background: radial-gradient(circle at 50% 10%, rgba(0, 255, 136, 0.08), transparent 50%), radial-gradient(circle at 100% 80%, rgba(245, 197, 24, 0.05), transparent 50%); pointer-events: none; }
+        .grid-bg { position: fixed; top: 0; left: 0; width: 100%; height: 100%; z-index: -3; background-image: linear-gradient(var(--glass-border) 1px, transparent 1px), linear-gradient(90deg, var(--glass-border) 1px, transparent 1px); background-size: 40px 40px; opacity: 0.3; }
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 20px; }
+        .reveal { opacity: 0; transform: translateY(50px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
+        .reveal.active { opacity: 1; transform: translateY(0); }
+        .delay-1 { transition-delay: 0.1s; } .delay-2 { transition-delay: 0.2s; } .delay-3 { transition-delay: 0.3s; }
 
-        /* بانر البداية (الهيرو) مع صورة فيفا */
-        .hero {
-            position: relative;
-            min-height: 100vh;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            text-align: center;
-            padding: 0 20px;
-            background: url('https://media.contentapi.ea.com/content/dam/ea/fc/fc-24/common/home/fc24-hero-bg-desktop.jpg') no-repeat center center/cover;
-            background-attachment: fixed;
-        }
+        /* ==================== الهيدر والشعارات ==================== */
+        header { background: rgba(6, 8, 12, 0.85); backdrop-filter: blur(20px); border-bottom: 1px solid var(--glass-border); padding: 15px 0; position: sticky; top: 0; z-index: 100; }
+        .header-content { display: flex; justify-content: space-between; align-items: center; }
+        .header-logos { display: flex; align-items: center; gap: 15px; }
+        .header-logos img { height: 50px; width: auto; object-fit: contain; filter: drop-shadow(0 0 5px rgba(255, 255, 255, 0.2)); transition: 0.4s; cursor: pointer; }
+        .header-logos img:hover { transform: scale(1.15) rotate(-3deg); filter: drop-shadow(0 0 15px var(--neon-green)); }
+        .logo-divider { width: 2px; height: 35px; background: linear-gradient(to bottom, transparent, var(--neon-green), transparent); opacity: 0.5; }
 
-        /* تدرج لوني فوق الصورة لدمجها مع الموقع */
-        .hero::before {
-            content: '';
-            position: absolute;
-            top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(180deg, rgba(3,4,7,0.3) 0%, rgba(3,4,7,0.8) 60%, var(--bg-darkest) 100%);
-            z-index: 1;
-        }
+        /* ==================== القسم الرئيسي ==================== */
+        .hero { padding: 80px 0 60px; text-align: center; position: relative; }
+        .hero h1 { font-size: 4rem; font-weight: 900; margin-bottom: 20px; text-transform: uppercase; line-height: 1.2; text-shadow: 0 5px 15px rgba(0,0,0,0.5); }
+        .hero h1 span { color: transparent; -webkit-text-stroke: 1px var(--neon-green); background: linear-gradient(90deg, var(--neon-green), #00b3ff); -webkit-background-clip: text; }
+        .hero p { color: var(--text-muted); font-size: 1.2rem; max-width: 700px; margin: 0 auto 40px; font-weight: 600; }
 
-        .hero-content {
-            position: relative;
-            z-index: 2;
-            max-width: 1000px;
-            margin-top: 60px;
-            animation: fadeUp 1s ease-out forwards;
-        }
+        .btn-group { display: flex; justify-content: center; gap: 20px; flex-wrap: wrap; }
+        .btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; padding: 16px 35px; font-size: 1.1rem; font-weight: 800; color: var(--text-light); text-decoration: none; text-transform: uppercase; overflow: hidden; border-radius: 8px; z-index: 1; transition: 0.3s; }
+        .btn-primary { background: linear-gradient(45deg, #00b3ff, var(--neon-green)); color: #000; box-shadow: 0 0 20px var(--neon-green-glow); }
+        .btn-primary::before { content: ''; position: absolute; top: 0; left: -100%; width: 100%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.4), transparent); transition: 0.5s; z-index: -1; }
+        .btn-primary:hover::before { left: 100%; }
+        .btn-primary:hover { transform: translateY(-3px); box-shadow: 0 0 35px var(--neon-green-glow); }
+        .btn-outline { background: transparent; border: 2px solid var(--gold-ut); color: var(--gold-ut); }
+        .btn-outline:hover { background: var(--gold-ut); color: #000; box-shadow: 0 0 30px rgba(245, 197, 24, 0.4); transform: translateY(-3px); }
 
-        .hero h2 {
-            font-size: 5rem;
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 20px;
-            text-transform: uppercase;
-            text-shadow: 0 10px 30px rgba(0,0,0,0.8);
-        }
+        /* ==================== العداد التنازلي ==================== */
+        .countdown-wrapper { margin-top: 60px; display: flex; justify-content: center; gap: 15px; flex-wrap: wrap; }
+        .time-box { background: var(--glass-bg); backdrop-filter: blur(10px); border: 1px solid var(--glass-border); padding: 20px; min-width: 100px; border-radius: 12px; text-align: center; border-bottom: 3px solid var(--neon-green); box-shadow: 0 10px 30px rgba(0,0,0,0.5); }
+        .time-box span { display: block; font-size: 3rem; font-weight: 700; color: var(--text-light); line-height: 1; margin-bottom: 5px; text-shadow: 0 0 15px var(--neon-green-glow); }
+        .time-box label { color: var(--text-muted); font-size: 1rem; font-weight: 800; text-transform: uppercase; }
 
-        .text-gold {
-            background: linear-gradient(to right, var(--gold-light), var(--gold-main), var(--gold-dark));
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            display: inline-block;
-            filter: drop-shadow(0 0 10px rgba(212, 175, 55, 0.3));
-        }
+        /* ==================== العناوين والبطاقات ==================== */
+        .section-title { text-align: center; margin: 100px 0 50px; position: relative; }
+        .section-title h2 { font-size: 2.5rem; font-weight: 900; display: inline-block; position: relative; padding-bottom: 15px; }
+        .section-title h2::after { content: ''; position: absolute; bottom: 0; left: 50%; transform: translateX(-50%); width: 60%; height: 4px; background: linear-gradient(90deg, transparent, var(--neon-green), transparent); border-radius: 50px; }
 
-        .hero p {
-            font-size: 1.4rem;
-            color: var(--text-muted);
-            margin-bottom: 40px;
-            max-width: 800px;
-            margin-left: auto;
-            margin-right: auto;
-        }
+        .cards-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 25px; }
+        .glass-card { background: linear-gradient(145deg, var(--bg-card), #0a0a0f); border: 1px solid var(--glass-border); padding: 35px 25px; border-radius: 16px; position: relative; overflow: hidden; transition: 0.4s; box-shadow: 0 10px 30px rgba(0,0,0,0.3); }
+        .glass-card::before { content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 3px; background: var(--neon-green); transform: scaleX(0); transform-origin: left; transition: 0.4s; }
+        .glass-card:hover { transform: translateY(-10px); border-color: rgba(0, 255, 136, 0.3); box-shadow: 0 20px 40px rgba(0, 255, 136, 0.1); }
+        .glass-card:hover::before { transform: scaleX(1); }
+        .glass-card i { font-size: 3rem; background: linear-gradient(45deg, var(--neon-green), var(--gold-ut)); -webkit-background-clip: text; color: transparent; margin-bottom: 20px; display: inline-block; }
+        .glass-card h3 { font-size: 1.5rem; margin-bottom: 15px; font-weight: 800; }
+        .glass-card p { color: var(--text-muted); font-size: 1.05rem; line-height: 1.8; }
 
-        /* الأزرار الاحترافية */
-        .buttons { display: flex; gap: 20px; justify-content: center; flex-wrap: wrap; }
+        /* ==================== شجرة البطولة ==================== */
+        .mobile-swipe-hint { display: none; text-align: center; color: var(--neon-green); font-size: 0.9rem; margin-bottom: 15px; animation: pulse 1.5s infinite; }
+        .bracket-container { background: var(--bg-card); border-radius: 20px; padding: 40px; border: 1px solid var(--glass-border); overflow-x: auto; scroll-behavior: smooth; }
+        .bracket-container::-webkit-scrollbar { height: 6px; }
+        .bracket-container::-webkit-scrollbar-track { background: rgba(255,255,255,0.05); border-radius: 10px; }
+        .bracket-container::-webkit-scrollbar-thumb { background: var(--neon-green); border-radius: 10px; }
+        .bracket { display: flex; justify-content: space-between; min-width: 800px; gap: 40px; }
+        .bracket-col { display: flex; flex-direction: column; justify-content: space-around; gap: 20px; flex: 1; position: relative; }
+        .col-title { text-align: center; font-weight: 800; color: var(--gold-ut); margin-bottom: 20px; font-size: 1.2rem; background: rgba(245, 197, 24, 0.1); padding: 5px; border-radius: 5px; }
+        .match { background: var(--bg-main); border: 1px solid var(--glass-border); border-radius: 8px; overflow: hidden; position: relative; z-index: 2; transition: 0.3s; }
+        .match:hover { border-color: var(--neon-green); box-shadow: 0 0 15px var(--neon-green-glow); }
+        .slot { display: flex; justify-content: space-between; align-items: center; padding: 12px 15px; border-bottom: 1px solid var(--glass-border); }
+        .slot:last-child { border-bottom: none; }
+        .slot-tbd { color: var(--text-muted); font-size: 0.95rem; }
+        .bracket-col:not(:last-child) .match::after { content: ''; position: absolute; left: -20px; top: 50%; width: 20px; height: 2px; background: var(--glass-border); z-index: -1; }
 
-        .btn {
-            padding: 15px 40px;
-            font-size: 1.2rem;
-            font-weight: 800;
-            text-decoration: none;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-            position: relative;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 10px;
-            clip-path: polygon(15px 0, 100% 0, 100% calc(100% - 15px), calc(100% - 15px) 100%, 0 100%, 0 15px);
-        }
-
-        .btn-primary {
-            background: linear-gradient(45deg, var(--afaq-green), var(--neon-green));
-            color: #000;
-            box-shadow: 0 0 20px rgba(0, 255, 136, 0.3);
-        }
-
-        .btn-primary:hover {
-            transform: scale(1.05);
-            box-shadow: 0 0 30px rgba(0, 255, 136, 0.6);
-        }
-
-        .btn-outline {
-            background: rgba(255,255,255,0.05);
-            border: 1px solid rgba(255,255,255,0.2);
-            color: var(--text-main);
-            backdrop-filter: blur(5px);
-        }
-
-        .btn-outline:hover {
-            background: rgba(212, 175, 55, 0.1);
-            border-color: var(--gold-main);
-            color: var(--gold-light);
-            transform: scale(1.05);
-        }
-
-        /* قسم التفاصيل مع صورة من داخل اللعبة */
-        .info-section {
-            padding: 100px 5%;
-            background: var(--bg-darkest);
-            position: relative;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 70px;
-        }
-
-        .section-header h2 {
-            font-size: 3rem;
-            color: var(--text-main);
-            display: inline-block;
-            position: relative;
-        }
-
-        .section-header h2::after {
-            content: '';
-            position: absolute;
-            bottom: -10px; left: 50%; transform: translateX(-50%);
-            width: 60%; height: 4px;
-            background: linear-gradient(90deg, transparent, var(--gold-main), transparent);
-        }
-
-        /* شبكة المعلومات مدمجة مع صور */
-        .split-layout {
-            display: flex;
-            align-items: center;
-            gap: 50px;
-            max-width: 1300px;
-            margin: 0 auto;
-        }
-
-        .split-text { flex: 1; display: flex; flex-direction: column; gap: 30px; }
+        /* ==================== اللجنة المنظمة (القيادة والأعضاء) ==================== */
+        .leadership-wrapper { display: flex; justify-content: center; gap: 30px; flex-wrap: wrap; margin-bottom: 50px; }
         
-        .feature-box {
-            background: var(--glass-bg);
-            border: 1px solid var(--glass-border);
-            padding: 30px;
-            border-radius: 15px;
-            display: flex;
-            gap: 20px;
-            transition: all 0.4s ease;
-            position: relative;
-            overflow: hidden;
+        /* التصميم الأساسي لبطاقات القيادة (المدير العام - نيون أخضر) */
+        .leadership-card { 
+            background: linear-gradient(180deg, rgba(0, 255, 136, 0.1), var(--bg-card)); 
+            border: 2px solid var(--neon-green); border-radius: 20px; 
+            text-align: center; padding: 40px 30px; width: 100%; max-width: 400px; 
+            position: relative; overflow: hidden; box-shadow: 0 0 30px rgba(0, 255, 136, 0.3); 
+            animation: bossPulse 3s infinite alternate ease-in-out; transition: 0.4s; z-index: 1; 
         }
-
-        .feature-box:hover {
-            border-color: rgba(212, 175, 55, 0.4);
-            transform: translateX(-10px);
-            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+        .leadership-card:hover { transform: translateY(-10px) scale(1.02); box-shadow: 0 0 50px rgba(0, 255, 136, 0.5); }
+        .leadership-icon-wrap { 
+            width: 100px; height: 100px; background: rgba(0,255,136,0.1); 
+            border: 3px solid var(--neon-green); border-radius: 50%; 
+            display: flex; align-items: center; justify-content: center; 
+            margin: 0 auto 20px; position: relative; z-index: 1; box-shadow: 0 0 30px var(--neon-green-glow); 
         }
+        .leadership-icon-wrap i { font-size: 3rem; color: var(--text-light); text-shadow: 0 0 10px var(--neon-green); }
+        .leadership-card h3 { font-size: 1.6rem; margin-bottom: 8px; color: var(--text-light); text-shadow: 0 0 10px var(--neon-green-glow); font-weight: 900; }
+        .leadership-card p { font-size: 1.1rem; color: var(--neon-green); font-weight: 800; letter-spacing: 1px; }
 
-        .feature-icon {
-            font-size: 2.5rem;
-            color: var(--gold-main);
-            background: rgba(212, 175, 55, 0.1);
-            width: 70px; height: 70px;
-            display: flex; align-items: center; justify-content: center;
-            border-radius: 12px;
-            flex-shrink: 0;
-        }
+        @keyframes bossPulse { 0% { box-shadow: 0 0 20px rgba(0, 255, 136, 0.2); } 100% { box-shadow: 0 0 40px rgba(0, 255, 136, 0.5); border-color: #fff; } }
 
-        .feature-box h3 { font-size: 1.5rem; margin-bottom: 10px; color: var(--text-main); }
-        .feature-box p { color: var(--text-muted); font-size: 1.05rem; }
-
-        .split-image {
-            flex: 1;
-            position: relative;
-        }
-
-        .split-image img {
-            width: 100%;
-            border-radius: 20px;
-            box-shadow: 0 20px 50px rgba(0,0,0,0.8);
-            border: 1px solid rgba(255,255,255,0.1);
-        }
-
-        /* توهج خلف الصورة */
-        .split-image::before {
-            content: '';
-            position: absolute;
-            top: 50%; left: 50%; transform: translate(-50%, -50%);
-            width: 110%; height: 110%;
-            background: radial-gradient(circle, rgba(0,255,136,0.1) 0%, transparent 70%);
-            z-index: -1;
-        }
-
-        /* الجدول الزمني بستايل البطولات (Brackets Style) */
-        .timeline-container {
-            max-width: 900px;
-            margin: 0 auto;
-            position: relative;
-        }
-
-        /* الخط الواصل بين التواريخ */
-        .timeline-container::before {
-            content: '';
-            position: absolute;
-            top: 0; right: 35px; /* يمين للغة العربية */
-            width: 2px; height: 100%;
-            background: linear-gradient(to bottom, var(--neon-green), var(--gold-main), transparent);
-        }
-
-        .timeline-item {
-            position: relative;
-            margin-bottom: 40px;
-            padding-right: 80px;
-        }
-
-        .timeline-icon {
-            position: absolute;
-            right: 18px; top: 0;
-            width: 36px; height: 36px;
-            background: var(--bg-darkest);
-            border: 2px solid var(--neon-green);
-            border-radius: 50%;
-            display: flex; align-items: center; justify-content: center;
-            color: var(--neon-green);
-            font-size: 0.9rem;
-            z-index: 2;
-            box-shadow: 0 0 15px rgba(0,255,136,0.4);
-        }
-
-        .timeline-item:last-child .timeline-icon {
-            border-color: var(--gold-main);
-            color: var(--gold-main);
-            box-shadow: 0 0 20px rgba(212, 175, 55, 0.6);
-            transform: scale(1.2);
-        }
-
-        .timeline-content {
-            background: linear-gradient(90deg, var(--glass-bg), transparent);
-            border: 1px solid var(--glass-border);
-            border-right: 4px solid var(--neon-green);
-            padding: 25px;
-            border-radius: 10px;
-            transition: 0.3s;
-        }
-
-        .timeline-item:last-child .timeline-content { border-right-color: var(--gold-main); }
-
-        .timeline-content:hover {
-            background: rgba(255,255,255,0.03);
-            transform: scale(1.02);
-        }
-
-        .timeline-date {
-            color: var(--text-main);
-            font-size: 1.4rem;
-            margin-bottom: 10px;
-            display: block;
-        }
-
-        .timeline-content p { color: var(--text-muted); font-size: 1.1rem; }
-
-        /* فريق العمل بستايل بطاقات لاعبين الألتميت */
-        .staff-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
-            gap: 30px;
-            max-width: 1000px;
-            margin: 0 auto;
-        }
-
-        .staff-card {
-            background: url('https://media.contentapi.ea.com/content/dam/ea/fc/fc-24/common/ut/fc24-ut-hero-bg-desktop.jpg.adapt.1920w.jpg') center/cover;
-            position: relative;
-            padding: 40px 20px;
-            text-align: center;
-            border-radius: 15px;
-            border: 1px solid rgba(212, 175, 55, 0.3);
-            overflow: hidden;
-            transition: 0.4s;
-        }
-
-        .staff-card::before {
-            content: ''; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
-            background: linear-gradient(to top, rgba(3,4,7,1) 10%, rgba(3,4,7,0.6) 100%);
-            z-index: 1;
-        }
-
-        .staff-card:hover {
-            transform: translateY(-10px);
-            border-color: var(--gold-main);
-            box-shadow: 0 15px 30px rgba(212, 175, 55, 0.2);
-        }
-
-        .staff-info { position: relative; z-index: 2; }
+        /* التصميم المخصص لرئيس النادي (ملكي ذهبي) */
+        @keyframes kingPulse { 0% { box-shadow: 0 0 20px rgba(245, 197, 24, 0.2); } 100% { box-shadow: 0 0 45px rgba(245, 197, 24, 0.6); border-color: #fff; } }
         
-        .staff-info i {
-            font-size: 2rem; color: var(--gold-main); margin-bottom: 15px;
+        .leadership-card.president-card {
+            background: linear-gradient(180deg, rgba(245, 197, 24, 0.15), var(--bg-card));
+            border-color: var(--gold-ut);
+            animation: kingPulse 3s infinite alternate ease-in-out;
         }
-
-        .staff-info h3 { font-size: 1.5rem; color: #fff; margin-bottom: 5px; }
-        .staff-info p { color: var(--afaq-green); font-weight: 700; font-family: 'Changa'; letter-spacing: 1px;}
-
-        /* الفوتر */
-        footer {
-            background: #010203;
-            text-align: center;
-            padding: 40px 20px;
-            border-top: 1px solid rgba(255,255,255,0.05);
-            margin-top: 50px;
+        .leadership-card.president-card:hover { box-shadow: 0 0 60px rgba(245, 197, 24, 0.6); }
+        .leadership-card.president-card .leadership-icon-wrap {
+            background: rgba(245, 197, 24, 0.1);
+            border-color: var(--gold-ut);
+            box-shadow: 0 0 30px rgba(245, 197, 24, 0.5);
         }
-
-        footer img { height: 40px; opacity: 0.5; margin-bottom: 15px; filter: grayscale(100%); transition: 0.3s; }
-        footer img:hover { opacity: 1; filter: grayscale(0%); }
-        footer p { color: #5a6b82; font-size: 0.9rem; }
-
-        /* أنيميشن الدخول */
-        @keyframes fadeUp {
-            from { opacity: 0; transform: translateY(40px); }
-            to { opacity: 1; transform: translateY(0); }
+        .leadership-card.president-card .leadership-icon-wrap i {
+            color: var(--gold-ut); text-shadow: 0 0 15px var(--gold-ut);
         }
+        .leadership-card.president-card h3 { text-shadow: 0 0 15px rgba(245, 197, 24, 0.6); }
+        .leadership-card.president-card p { color: var(--gold-ut); }
 
-        /* الشاشات الصغيرة */
-        @media (max-width: 992px) {
-            .split-layout { flex-direction: column; }
-            .hero h2 { font-size: 3.5rem; }
-        }
+        /* باقي أعضاء اللجنة */
+        .committee-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(250px, 1fr)); gap: 30px; }
+        .staff-card { background: var(--bg-card); border: 1px solid var(--glass-border); border-radius: 16px; text-align: center; padding: 40px 20px; transition: 0.4s; position: relative; overflow: hidden; }
+        .staff-card::after { content: ''; position: absolute; bottom: 0; left: 0; width: 100%; height: 100%; background: radial-gradient(circle at bottom, rgba(0,255,136,0.1), transparent 60%); z-index: 0; pointer-events: none; opacity: 0; transition: 0.4s; }
+        .staff-card:hover { transform: translateY(-10px); border-color: var(--neon-green); }
+        .staff-card:hover::after { opacity: 1; }
+        .staff-icon-wrap { width: 80px; height: 80px; background: rgba(0,255,136,0.05); border: 2px solid var(--neon-green); border-radius: 50%; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; position: relative; z-index: 1; box-shadow: 0 0 20px var(--neon-green-glow); }
+        .staff-icon-wrap i { font-size: 2rem; color: var(--text-light); }
+        .staff-card h3 { font-size: 1.3rem; margin-bottom: 8px; color: var(--text-light); z-index: 1; position: relative; font-weight: 800; }
+        .staff-card p { font-size: 1rem; color: var(--neon-green); font-weight: 700; z-index: 1; position: relative; }
+
+        footer { background: #020305; padding: 40px 20px; text-align: center; border-top: 1px solid var(--glass-border); margin-top: 80px; }
+        footer p { color: var(--text-muted); font-size: 1.1rem; letter-spacing: 2px; }
+
+        /* ==================== تعديلات الهاتف المحمول ==================== */
         @media (max-width: 768px) {
-            header { padding: 15px; flex-direction: column; gap: 10px; }
-            .hero h2 { font-size: 2.8rem; }
-            .hero p { font-size: 1.1rem; }
-            .btn { width: 100%; justify-content: center; }
-            .timeline-container::before { right: 20px; }
-            .timeline-item { padding-right: 50px; }
-            .timeline-icon { right: 3px; width: 30px; height: 30px; }
+            header { padding: 12px 0; }
+            .header-content { flex-wrap: wrap; gap: 10px; }
+            .header-logos { gap: 10px; }
+            .header-logos img { height: 35px; } 
+            .logo-divider { height: 25px; }
+            .header-content .btn { padding: 8px 15px; font-size: 0.9rem; } 
+
+            .hero { padding: 50px 0 40px; }
+            .hero h1 { font-size: 2.2rem; }
+            .hero p { font-size: 1rem; padding: 0 10px; margin-bottom: 30px; }
+            
+            .btn-group { flex-direction: column; width: 100%; }
+            .btn { width: 100%; margin-bottom: 10px; padding: 15px; }
+
+            .countdown-wrapper { margin-top: 40px; gap: 10px; }
+            .time-box { min-width: calc(25% - 10px); padding: 15px 5px; } 
+            .time-box span { font-size: 1.8rem; }
+            .time-box label { font-size: 0.8rem; }
+
+            .section-title { margin: 60px 0 30px; }
+            .section-title h2 { font-size: 1.8rem; }
+
+            .cards-grid { grid-template-columns: 1fr; gap: 15px; }
+            .glass-card { padding: 25px 20px; }
+
+            .mobile-swipe-hint { display: block; } 
+            .bracket-container { padding: 20px; border-radius: 12px; }
+
+            .leadership-wrapper { flex-direction: column; gap: 20px; }
+            .leadership-card { padding: 30px 20px; }
+            .leadership-icon-wrap { width: 80px; height: 80px; }
+            .leadership-icon-wrap i { font-size: 2.2rem; }
+            .leadership-card h3 { font-size: 1.4rem; }
+            
+            .committee-grid { grid-template-columns: 1fr; gap: 15px; }
+        }
+        
+        @media (max-width: 380px) {
+            .time-box { min-width: 45%; } 
         }
     </style>
 </head>
 <body>
 
-    <!-- الهيدر -->
-    <header>
-        <div class="logos">
-            <img src="https://i.ibb.co/dwhsd9N8/club-logo.png" alt="Afaq Club" class="logo-img" onerror="this.src='https://via.placeholder.com/60/007646/ffffff?text=AFAQ'">
-            <img src="https://i.ibb.co/gZX3ydzq/team-logo.png" alt="Afaq Team" class="logo-img" onerror="this.src='https://via.placeholder.com/60/1a1a1a/00ff88?text=TEAM'">
+    <!-- شاشة التحميل -->
+    <div id="preloader">
+        <div class="kick-scene">
+            <i class="fas fa-running player-icon"></i>
+            <i class="fas fa-futbol ball-icon"></i>
         </div>
-        <h1>نادي آفاق للرياضات الإلكترونية</h1>
+        <div class="loading-text">جاري إعداد الملعب...</div>
+    </div>
+
+    <div class="ambient-bg"></div>
+    <div class="grid-bg"></div>
+
+    <header>
+        <div class="container header-content">
+            <div class="header-logos">
+                <img src="https://i.ibb.co/8nr5Kd0S/club-logo.png" alt="شعار نادي آفاق">
+                <div class="logo-divider"></div>
+                <img src="https://i.ibb.co/rLYW3PP/esports-logo.png" alt="شعار فريق آفاق ESPORT">
+            </div>
+            
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScipUNzcYovJM24t5PwKLbwV7VAEFtxMdTLwBV1xcoF0crr1w/viewform?usp=dialog" target="_blank" class="btn btn-primary" style="padding: 10px 20px; font-size: 0.9rem;">
+                سجل الآن <i class="fas fa-arrow-left"></i>
+            </a>
+        </div>
     </header>
 
-    <!-- البانر الرئيسي -->
-    <section class="hero">
-        <div class="hero-content">
-            <h2>بطولة آفاق <br><span class="text-gold">Ultimate Team 26</span></h2>
-            <p>أثبت جدارتك، ابنِ تشكيلتك الأسطورية، وتنافس على اللقب في أقوى بطولات EA Sports FC 26. بيئة احترافية، مواجهات حاسمة، ومجد ينتظر الأبطال.</p>
-            <div class="buttons">
-                <a href="https://docs.google.com/forms/d/e/1FAIpQLScipUNzcYovJM24t5PwKLbwV7VAEFtxMdTLwBV1xcoF0crr1w/viewform?usp=dialog" target="_blank" class="btn btn-primary">
-                    <i class="fas fa-gamepad"></i> سجل في البطولة
-                </a>
-                <a href="https://forms.gle/iEwp4mEfaeRwqfrj8" target="_blank" class="btn btn-outline">
-                    <i class="fas fa-user-plus"></i> عضوية النادي
-                </a>
-            </div>
+    <section class="hero container reveal">
+        <h1>بطولة آفاق <br><span class="cyber-font">Ultimate Team 26</span></h1>
+        <p>الحدث الأبرز في نادي آفاق. تنافسية عالية، 16 لاعباً، وهدف واحد: المجد في Ultimate Team. هل أنت جاهز للتحدي؟</p>
+        
+        <div class="btn-group">
+            <a href="https://docs.google.com/forms/d/e/1FAIpQLScipUNzcYovJM24t5PwKLbwV7VAEFtxMdTLwBV1xcoF0crr1w/viewform?usp=dialog" target="_blank" class="btn btn-primary"><i class="fas fa-gamepad"></i> التسجيل في البطولة</a>
+            <a href="https://forms.gle/iEwp4mEfaeRwqfrj8" target="_blank" class="btn btn-outline"><i class="fas fa-user-plus"></i> الانضمام للفريق (إلزامي)</a>
+        </div>
+
+        <div class="countdown-wrapper">
+            <div class="time-box"><span class="cyber-font" id="days">00</span><label>يوم</label></div>
+            <div class="time-box"><span class="cyber-font" id="hours">00</span><label>ساعة</label></div>
+            <div class="time-box"><span class="cyber-font" id="mins">00</span><label>دقيقة</label></div>
+            <div class="time-box"><span class="cyber-font" id="secs">00</span><label>ثانية</label></div>
         </div>
     </section>
 
-    <!-- تفاصيل البطولة (تخطيط احترافي مع صورة) -->
-    <section class="info-section">
-        <div class="section-header">
-            <h2>تفاصيل <span class="text-gold">المنافسة</span></h2>
+    <div class="container">
+        <div class="section-title reveal"><h2>نظام وأهداف البطولة</h2></div>
+        <div class="cards-grid">
+            <div class="glass-card reveal delay-1"><i class="fas fa-bullseye"></i><h3>الهدف الرئيسي</h3><p>خلق بيئة تنافسية احترافية لاكتشاف وتطوير المواهب في تكتيكات وبناء فرق Ultimate Team بين أعضاء النادي.</p></div>
+            <div class="glass-card reveal delay-2"><i class="fas fa-trophy"></i><h3>نظام المنافسة</h3><p>16 لاعباً يتواجهون بنظام خروج المغلوب (الذهاب والإياب) بدءاً من دور الـ16 وصولاً للنهائي الملحمي.</p></div>
+            <div class="glass-card reveal delay-3"><i class="fas fa-calendar-check"></i><h3>المواعيد الهامة</h3><p>يغلق التسجيل في 15 مارس. وينطلق المعسكر والمباريات الرسمية من 21 حتى تتويج البطل في 26 مارس.</p></div>
         </div>
-        <div class="split-layout">
-            <div class="split-text">
-                <div class="feature-box">
-                    <div class="feature-icon"><i class="fas fa-sitemap"></i></div>
-                    <div>
-                        <h3>نظام المواجهات</h3>
-                        <p>تضم البطولة <strong>16 لاعباً</strong> من النخبة يتنافسون بنظام "خروج المغلوب". تلعب المباريات بنظام الذهاب والإياب لضمان العدالة التامة وتحديد الأفضل تكتيكياً.</p>
-                    </div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-icon"><i class="fas fa-clipboard-check"></i></div>
-                    <div>
-                        <h3>شروط الانضمام</h3>
-                        <p>البطولة حصرية لأعضاء النادي. يُشترط أن يكون اللاعب مسجلاً ومعتمداً رسمياً ضمن السجلات، مع الالتزام الصارم بمواعيد المباريات المجدولة.</p>
-                    </div>
-                </div>
-                <div class="feature-box">
-                    <div class="feature-icon"><i class="fas fa-crosshairs"></i></div>
-                    <div>
-                        <h3>الهدف والرؤية</h3>
-                        <p>نسعى لخلق بيئة تنافسية شرسة تبرز أفضل المواهب في طور Ultimate Team، وتمنح اللاعبين منصة احترافية لإظهار مهاراتهم الحقيقية.</p>
-                    </div>
-                </div>
-            </div>
-            <div class="split-image">
-                <!-- صورة توضيحية من EA FC -->
-                <img src="https://media.contentapi.ea.com/content/dam/ea/fc/fc-24/common/features/fc24-ultimate-team-feature-bg.jpg" alt="EA FC 26 Gameplay">
-            </div>
-        </div>
-    </section>
+    </div>
 
-    <!-- الجدول الزمني بستايل البطولات -->
-    <section class="info-section" style="background: var(--bg-dark);">
-        <div class="section-header">
-            <h2>الطريق إلى <span class="text-gold">النهائي</span></h2>
+    <!-- شجرة البطولة -->
+    <div class="container">
+        <div class="section-title reveal"><h2>هيكل المنافسات</h2></div>
+        
+        <div class="mobile-swipe-hint reveal">
+            <i class="fas fa-arrows-alt-h"></i> اسحب لليمين واليسار لرؤية الجدول كاملاً
         </div>
-        <div class="timeline-container">
+
+        <div class="bracket-container reveal delay-1">
+            <div class="bracket">
+                <div class="bracket-col">
+                    <div class="col-title">ربع النهائي</div>
+                    <div class="match"><div class="slot"><span class="slot-tbd">مقعد متاح</span><i class="fas fa-user"></i></div><div class="slot"><span class="slot-tbd">مقعد متاح</span><i class="fas fa-user"></i></div></div>
+                    <div class="match"><div class="slot"><span class="slot-tbd">مقعد متاح</span><i class="fas fa-user"></i></div><div class="slot"><span class="slot-tbd">مقعد متاح</span><i class="fas fa-user"></i></div></div>
+                    <div class="match"><div class="slot"><span class="slot-tbd">مقعد متاح</span><i class="fas fa-user"></i></div><div class="slot"><span class="slot-tbd">مقعد متاح</span><i class="fas fa-user"></i></div></div>
+                    <div class="match"><div class="slot"><span class="slot-tbd">مقعد متاح</span><i class="fas fa-user"></i></div><div class="slot"><span class="slot-tbd">مقعد متاح</span><i class="fas fa-user"></i></div></div>
+                </div>
+                <div class="bracket-col">
+                    <div class="col-title">نصف النهائي</div>
+                    <div class="match"><div class="slot"><span class="slot-tbd">الفائز من المباراة 1</span></div><div class="slot"><span class="slot-tbd">الفائز من المباراة 2</span></div></div>
+                    <div class="match"><div class="slot"><span class="slot-tbd">الفائز من المباراة 3</span></div><div class="slot"><span class="slot-tbd">الفائز من المباراة 4</span></div></div>
+                </div>
+                <div class="bracket-col">
+                    <div class="col-title" style="color: var(--neon-green); background: rgba(0,255,136,0.1);">النهائي الكبير</div>
+                    <div class="match" style="border: 2px solid var(--neon-green); box-shadow: 0 0 20px rgba(0,255,136,0.2);">
+                        <div class="slot"><span class="slot-tbd" style="color:#fff; font-weight:bold;">المتأهل للنهائي</span><i class="fas fa-trophy" style="color: var(--gold-ut);"></i></div>
+                        <div class="slot"><span class="slot-tbd" style="color:#fff; font-weight:bold;">المتأهل للنهائي</span><i class="fas fa-medal" style="color: silver;"></i></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- اللجنة المنظمة -->
+    <div class="container">
+        <div class="section-title reveal"><h2>اللجنة المنظمة</h2></div>
+        
+        <!-- القيادة العليا -->
+        <div class="leadership-wrapper reveal">
+            <!-- الرئيس (البطاقة الذهبية) -->
+            <div class="leadership-card president-card">
+                <div class="leadership-icon-wrap"><i class="fas fa-chess-king"></i></div>
+                <h3>أ. حسين عبدالله المانع</h3>
+                <p>رئيس نادي آفاق</p>
+            </div>
             
-            <div class="timeline-item">
-                <div class="timeline-icon"><i class="fas fa-calendar-alt"></i></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">6 إلى 15 مارس 2026</span>
-                    <p><strong>فترة التسجيل:</strong> التقديم متاح للأعضاء. (15 مارس هو آخر موعد للانسحاب دون احتساب النتيجة كخسارة).</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-icon"><i class="fas fa-flag-checkered"></i></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">21 مارس 2026</span>
-                    <p><strong>انطلاق المعسكر:</strong> بداية المعسكر التحضيري وانطلاق الشرارة الأولى للبطولة.</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-icon"><i class="fas fa-play"></i></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">21 - 22 مارس (دور الـ 16)</span>
-                    <p><strong>المواجهات الافتتاحية:</strong> 8 مباريات قوية ذهاباً وإياباً، تقام بواقع 4 مباريات يومياً مع تغطية حصرية.</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-icon"><i class="fas fa-forward"></i></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">23 - 24 مارس (ربع النهائي)</span>
-                    <p><strong>دور الـ 8:</strong> 4 مباريات حاسمة لتحديد أضلاع المربع الذهبي (مباراتان يومياً).</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-icon"><i class="fas fa-fire"></i></div>
-                <div class="timeline-content">
-                    <span class="timeline-date">25 مارس (نصف النهائي)</span>
-                    <p><strong>المربع الذهبي:</strong> مباراتان طاحنتان تقامان في نفس اليوم لحجز تذكرة العبور للنهائي.</p>
-                </div>
-            </div>
-
-            <div class="timeline-item">
-                <div class="timeline-icon"><i class="fas fa-trophy"></i></div>
-                <div class="timeline-content" style="background: rgba(212, 175, 55, 0.05);">
-                    <span class="timeline-date text-gold">26 مارس 2026 (اليوم الختامي)</span>
-                    <p><strong>المعركة الكبرى:</strong> تبدأ بلقاء تحديد المركز الثالث، تليها <strong>المباراة النهائية</strong> وتتويج أبطال المراكز الثلاثة الأولى.</p>
-                </div>
-            </div>
-
-        </div>
-    </section>
-
-    <!-- الإدارة -->
-    <section class="info-section">
-        <div class="section-header">
-            <h2>اللجنة <span class="text-gold">المنظمة</span></h2>
-        </div>
-        <div class="staff-grid">
-            <div class="staff-card">
-                <div class="staff-info">
-                    <i class="fas fa-user-tie"></i>
-                    <h3>حسين عبدالله المانع</h3>
-                    <p>رئيس نادي آفاق</p>
-                </div>
-            </div>
-            <div class="staff-card">
-                <div class="staff-info">
-                    <i class="fas fa-headset"></i>
-                    <h3>نبيل جميل سندي</h3>
-                    <p>المدير العام للرياضات الإلكترونية</p>
-                </div>
-            </div>
-            <div class="staff-card">
-                <div class="staff-info">
-                    <i class="fas fa-clipboard-list"></i>
-                    <h3>محمد صالح اليماني</h3>
-                    <p>منسق البطولة</p>
-                </div>
+            <!-- المدير العام (البطاقة النيون) -->
+            <div class="leadership-card">
+                <div class="leadership-icon-wrap"><i class="fas fa-headset"></i></div>
+                <h3>أ. نبيل جميل سندي</h3>
+                <p>مدير عام الرياضات الإلكترونية</p>
             </div>
         </div>
-    </section>
 
-    <!-- الفوتر -->
+        <!-- باقي أعضاء اللجنة -->
+        <div class="committee-grid">
+            <div class="staff-card reveal delay-1">
+                <div class="staff-icon-wrap"><i class="fas fa-id-badge"></i></div>
+                <h3>أ. ميار محمد الزهراني</h3>
+                <p>رئيسة شؤون الأعضاء</p>
+            </div>
+
+            <div class="staff-card reveal delay-2">
+                <div class="staff-icon-wrap"><i class="fas fa-gamepad"></i></div>
+                <h3>أ. محمد صالح اليماني</h3>
+                <p>منسق فيفا (البطولة)</p>
+            </div>
+
+            <div class="staff-card reveal delay-3">
+                <div class="staff-icon-wrap"><i class="fas fa-camera"></i></div>
+                <h3>أ. غسان عصام عقيل</h3>
+                <p>منسق الإعلام</p>
+            </div>
+
+            <div class="staff-card reveal delay-1">
+                <div class="staff-icon-wrap"><i class="fas fa-balance-scale"></i></div>
+                <h3>أ. عقيل خالد عطاس</h3>
+                <p>مشرف السياسات والأنظمة</p>
+            </div>
+        </div>
+    </div>
+
     <footer>
-        <img src="https://upload.wikimedia.org/wikipedia/commons/thumb/1/13/EA_Sports_FC_logo.svg/1024px-EA_Sports_FC_logo.svg.png" alt="EA FC Logo" style="height: 30px; object-fit: contain;">
-        <p>AFAQ E-SPORTS CLUB &copy; 2026 | جميع الحقوق محفوظة</p>
-        <p style="font-size: 0.8rem; margin-top: 5px; opacity: 0.5;">هذه البطولة غير تابعة أو مدعومة بشكل مباشر من شركة Electronic Arts Inc.</p>
+        <p class="cyber-font">AFAQ CLUB &copy; 2026 | BEYOND LIMITS</p>
     </footer>
 
+    <script>
+        window.addEventListener('load', function() {
+            setTimeout(function() {
+                const preloader = document.getElementById('preloader');
+                preloader.style.opacity = '0';
+                setTimeout(() => { preloader.style.display = 'none'; }, 800);
+            }, 2000);
+        });
+
+        function reveal() {
+            var reveals = document.querySelectorAll(".reveal");
+            for (var i = 0; i < reveals.length; i++) {
+                var windowHeight = window.innerHeight;
+                var elementTop = reveals[i].getBoundingClientRect().top;
+                if (elementTop < windowHeight - 100) { reveals[i].classList.add("active"); }
+            }
+        }
+        window.addEventListener("scroll", reveal); reveal();
+
+        const countDownDate = new Date("March 21, 2026 00:00:00").getTime();
+        const x = setInterval(function() {
+            const now = new Date().getTime();
+            const distance = countDownDate - now;
+            document.getElementById("days").innerText = Math.floor(distance / (1000 * 60 * 60 * 24)).toString().padStart(2, '0');
+            document.getElementById("hours").innerText = Math.floor((distance % (1000 * 60 * 60 * 24)) / (1000 * 60 * 60)).toString().padStart(2, '0');
+            document.getElementById("mins").innerText = Math.floor((distance % (1000 * 60 * 60)) / (1000 * 60)).toString().padStart(2, '0');
+            document.getElementById("secs").innerText = Math.floor((distance % (1000 * 60)) / 1000).toString().padStart(2, '0');
+            if (distance < 0) {
+                clearInterval(x);
+                document.querySelector(".countdown-wrapper").innerHTML = "<h2 style='color: var(--neon-green); text-shadow: 0 0 20px var(--neon-green); font-size:2.5rem;'>بدأت البطولة!</h2>";
+            }
+        }, 1000);
+    </script>
 </body>
 </html>
